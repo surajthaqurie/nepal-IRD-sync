@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets and local data: never commit
+.env
+.env.*
+!.env.sample
+data/
+
+# Local-only drafts
+_archive/
+
+*.log
+*.tmp
+.DS_Store
