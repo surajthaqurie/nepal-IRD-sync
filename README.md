@@ -1,6 +1,6 @@
 # nepal-ird-sync
 
-[![CI](https://github.com/developerdinno-hue/nepal-IRD-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/developerdinno-hue/nepal-IRD-sync/actions/workflows/ci.yml)
+[![CI](https://github.com/surajthaqurie/nepal-IRD-sync/actions/workflows/ci.yml/badge.svg)](https://github.com/surajthaqurie/nepal-IRD-sync/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Post sales invoices and credit notes to **Nepal IRD's Central Billing Monitoring System (CBMS)**, the real-time
@@ -31,7 +31,7 @@ nepal-ird-sync is a small Node.js + TypeScript service, and a reference implemen
 Requires Node.js 20 or newer.
 
 ```bash
-git clone https://github.com/developerdinno-hue/nepal-IRD-sync.git && cd nepal-IRD-sync
+git clone https://github.com/surajthaqurie/nepal-IRD-sync.git && cd nepal-IRD-sync
 npm install
 cp .env.sample .env        # IRD's public test login is prefilled
 ```

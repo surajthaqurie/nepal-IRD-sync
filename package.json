@@ -6,11 +6,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/developerdinno-hue/nepal-IRD-sync.git"
+    "url": "git+https://github.com/surajthaqurie/nepal-IRD-sync.git"
   },
-  "homepage": "https://github.com/developerdinno-hue/nepal-IRD-sync#readme",
+  "homepage": "https://github.com/surajthaqurie/nepal-IRD-sync#readme",
   "bugs": {
-    "url": "https://github.com/developerdinno-hue/nepal-IRD-sync/issues"
+    "url": "https://github.com/surajthaqurie/nepal-IRD-sync/issues"
   },
   "keywords": [
     "nepal",

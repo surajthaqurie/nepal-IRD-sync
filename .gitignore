@@ -1,16 +1,67 @@
+# ---------------------------------------------------------------- Dependencies
 node_modules/
-dist/
-coverage/
+.pnp.*
+.yarn/*
+!.yarn/releases
+.npm/
 
-# Secrets and local data: never commit
+# ---------------------------------------------------------------- Build output
+dist/
+build/
+out/
+*.tsbuildinfo
+
+# ---------------------------------------------------------------- Tests & coverage
+coverage/
+.nyc_output/
+*.lcov
+test-results/
+
+# ---------------------------------------------------------------- Secrets & local data (never commit)
 .env
 .env.*
 !.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
 data/
+# Postman environments may hold real IRD logins; only the collection is committed
+*.postman_environment.json
 
-# Local-only drafts
+# ---------------------------------------------------------------- Logs & temp
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+.cache/
+.eslintcache
+tmp/
+
+# ---------------------------------------------------------------- Local-only drafts
 _archive/
 
-*.log
-*.tmp
+# ---------------------------------------------------------------- Editors & IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-workspace
+
+# ---------------------------------------------------------------- OS files
 .DS_Store
+.AppleDouble
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ---------------------------------------------------------------- Tooling
+.claude/settings.local.json
