@@ -324,7 +324,7 @@ const collection = {
   item: [raw, workflow],
   variable: [
     { key: 'base_url', value: 'https://cbapi.ird.gov.np', type: 'string' },
-    { key: 'app_url', value: 'http://localhost:3000', type: 'string' },
+    { key: 'app_url', value: 'http://localhost:5000', type: 'string' },
     { key: 'username', value: 'Test_CBMS', type: 'string' },
     { key: 'password', value: 'test@321', type: 'secret' },
     { key: 'seller_pan', value: '999999999', type: 'string' },

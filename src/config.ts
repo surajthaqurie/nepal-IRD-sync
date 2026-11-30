@@ -50,7 +50,7 @@ export function loadConfig(source: Env = process.env): AppConfig {
   };
 
   const cfg: AppConfig = {
-    port: num(3000, 'PORT'),
+    port: num(5000, 'PORT'),
     cbmsBaseUrl: (env('IRD_CBMS_BASE_URL') ?? 'https://cbapi.ird.gov.np').replace(/\/+$/, ''),
     credentials: {
       username: env('IRD_USERNAME') ?? '',

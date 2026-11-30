@@ -6,12 +6,13 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      PORT: 3000
+      # Fixed inside the container; change the host side with HOST_PORT instead
+      PORT: 5000
       IRD_DATA_DIR: /app/data
     ports:
       # Bound to localhost only: the API has no login of its own (see SECURITY.md).
-      # Other containers on the same Docker network can reach it at http://nepal-ird-sync:3000.
-      - "127.0.0.1:${PORT:-3000}:3000"
+      # Other containers on the same Docker network reach it at http://nepal-ird-sync:5000.
+      - "127.0.0.1:${HOST_PORT:-5000}:5000"
     volumes:
       - ird-data:/app/data
     # Give the worker time to finish in-flight IRD posts on shutdown

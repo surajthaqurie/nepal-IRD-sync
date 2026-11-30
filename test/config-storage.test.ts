@@ -17,7 +17,7 @@ describe('config', () => {
   it('applies defaults', () => {
     const cfg = loadConfig({ IRD_USERNAME: 'u', IRD_PASSWORD: 'p', IRD_SELLER_PAN: '999999999', IRD_CBMS_BASE_URL: 'https://example.test/' });
     assert.equal(cfg.cbmsBaseUrl, 'https://example.test');
-    assert.equal(cfg.port, 3000);
+    assert.equal(cfg.port, 5000);
     assert.equal(cfg.sync.maxAttempts, 12);
     assert.equal(cfg.credentials.seller_pan, '999999999');
   });

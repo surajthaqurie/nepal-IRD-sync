@@ -39,14 +39,14 @@ cp .env.sample .env        # IRD's public test login is prefilled
 **Offline (no IRD account, no network):**
 
 ```bash
-npm run dev:offline        # app on :3000 + fake CBMS on :4010, then open http://localhost:3000/docs
+npm run dev:offline        # app on :5000 + fake CBMS on :4010, then open http://localhost:5000/docs
 ```
 
 **Against IRD's test server:**
 
 ```bash
 npm run test:live          # sends bill -> duplicate -> credit note straight to IRD, prints what CBMS answered
-npm run dev                # app on :3000, talking to https://cbapi.ird.gov.np
+npm run dev                # app on :5000, talking to https://cbapi.ird.gov.np
 ```
 
 **With Docker:**
@@ -54,17 +54,23 @@ npm run dev                # app on :3000, talking to https://cbapi.ird.gov.np
 ```bash
 cp .env.sample .env        # then set your IRD login
 docker compose up -d --build
-curl http://localhost:3000/health
+curl http://localhost:5000/health
 ```
 
 The sync logs are kept in the `ird-data` volume, so they survive restarts and rebuilds. The port is published on
 `127.0.0.1` only, because the API has no login of its own (see [SECURITY.md](SECURITY.md)); other containers on
-the same Docker network reach it at `http://nepal-ird-sync:3000`. Run a single replica: storage is a JSON file.
+the same Docker network reach it at `http://nepal-ird-sync:5000`. Run a single replica: storage is a JSON file.
+To publish on a different host port, set `HOST_PORT` (for example `HOST_PORT=5050 docker compose up -d`); the
+container always listens on 5000.
+
+> **macOS:** port 5000 is taken by AirPlay Receiver on macOS 12 and later. Either turn it off (System Settings →
+> General → AirDrop & Handoff → AirPlay Receiver) or use another port: `PORT` in `.env` for `npm run dev`,
+> `HOST_PORT` for Docker.
 
 Queue your first invoice:
 
 ```bash
-curl -X POST "http://localhost:3000/api/sync/invoices?wait=true" \
+curl -X POST "http://localhost:5000/api/sync/invoices?wait=true" \
   -H "Content-Type: application/json" \
   -d '{"invoice_number":"INV-001","buyer_name":"Walk-in","total_sales":1130,"taxable_sales_vat":1000,"vat":130}'
 ```
@@ -116,7 +122,7 @@ rejected our data" apart.
 
 ## API
 
-**Interactive docs:** open <http://localhost:3000/docs> (Swagger UI) for every endpoint with schemas, examples
+**Interactive docs:** open <http://localhost:5000/docs> (Swagger UI) for every endpoint with schemas, examples
 and "Try it out". The OpenAPI 3 spec is at `/openapi.json`; import it into Postman, Insomnia or a client
 generator.
 
@@ -193,7 +199,7 @@ app refuses to start, with a clear message, if the IRD login is missing.
 | `IRD_CONNECT_TIMEOUT_MS` / `IRD_RESPONSE_TIMEOUT_MS` | 5000 / 25000 | Per-request budgets |
 | `IRD_REALTIME_WINDOW_MS` | 300000 | Sent within this long of approval means `isrealtime=true` |
 | `IRD_SYNC_*` | see `.env.sample` | Worker on/off, poll interval, concurrency, attempts, backoff |
-| `PORT` | 3000 | HTTP port |
+| `PORT` | 5000 | HTTP port |
 
 **Several PANs?** One instance posts for one taxpayer. To serve several, run one instance per PAN, each with its
 own `.env` and data folder.

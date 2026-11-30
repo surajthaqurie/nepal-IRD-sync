@@ -25,6 +25,18 @@ const server = app.listen(config.port, () => {
   console.log('');
 });
 
+server.on('error', (err: NodeJS.ErrnoException) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`[startup] Port ${config.port} is already in use. Set PORT in .env to a free port.`);
+    if (config.port === 5000 && process.platform === 'darwin') {
+      console.error('[startup] On macOS, port 5000 is used by AirPlay Receiver (System Settings > General > AirDrop & Handoff).');
+    }
+  } else {
+    console.error('[startup] HTTP server failed to start:', err);
+  }
+  process.exit(1);
+});
+
 if (config.sync.workerEnabled) container.worker.start();
 
 let shuttingDown = false;
