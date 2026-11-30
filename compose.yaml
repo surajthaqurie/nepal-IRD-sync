@@ -1,0 +1,24 @@
+services:
+  nepal-ird-sync:
+    build: .
+    image: nepal-ird-sync:latest
+    container_name: nepal-ird-sync
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PORT: 3000
+      IRD_DATA_DIR: /app/data
+    ports:
+      # Bound to localhost only: the API has no login of its own (see SECURITY.md).
+      # Other containers on the same Docker network can reach it at http://nepal-ird-sync:3000.
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - ird-data:/app/data
+    # Give the worker time to finish in-flight IRD posts on shutdown
+    stop_grace_period: 40s
+    # Storage is a JSON file: run exactly one replica
+    deploy:
+      replicas: 1
+
+volumes:
+  ird-data:

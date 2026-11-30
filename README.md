@@ -49,6 +49,18 @@ npm run test:live          # sends bill -> duplicate -> credit note straight to 
 npm run dev                # app on :3000, talking to https://cbapi.ird.gov.np
 ```
 
+**With Docker:**
+
+```bash
+cp .env.sample .env        # then set your IRD login
+docker compose up -d --build
+curl http://localhost:3000/health
+```
+
+The sync logs are kept in the `ird-data` volume, so they survive restarts and rebuilds. The port is published on
+`127.0.0.1` only, because the API has no login of its own (see [SECURITY.md](SECURITY.md)); other containers on
+the same Docker network reach it at `http://nepal-ird-sync:3000`. Run a single replica: storage is a JSON file.
+
 Queue your first invoice:
 
 ```bash
